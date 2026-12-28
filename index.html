@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 简历诊断低价引流课 · 流程汇报</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--b900:#06173E;--b800:#0A2562;--b700:#0E3C9C;--b600:#1664FF;--b500:#3B82FF;--cyan:#00D0FF;--pale:#F4F8FF;--ice:#E9F2FF;--line:#CFE0FF;--line2:#E3ECFF;--ink:#10244C;--muted:#5A7199;--teal:#0E9A9A}
+body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{width:1400px;margin:0 auto;background:var(--pale);box-shadow:0 12px 60px rgba(6,23,62,.14)}
+/* HERO */
+.hero{height:240px;background:linear-gradient(125deg,#06173E 0%,#0A2562 52%,#0E3C9C 100%);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,190,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,255,.10) 1px,transparent 1px);background-size:36px 36px}
+.hero:after{content:"";position:absolute;right:-100px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(0,208,255,.26) 0%,rgba(22,100,255,.10) 45%,transparent 70%)}
+.hero-in{position:relative;z-index:2;padding:36px 60px 0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;color:#8FC4FF;font-family:Consolas,Monaco,monospace}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hero h1{font-size:38px;font-weight:700;letter-spacing:1px;margin:14px 0 10px}
+.hero h1 span{color:var(--cyan)}
+.hero .sub{font-size:15px;color:#C5DCFF}
+.hero-tags{display:flex;gap:10px;margin-top:18px}
+.hero-tags span{font-size:12px;padding:5px 12px;border-radius:99px;border:1px solid rgba(140,200,255,.38);background:rgba(255,255,255,.07);color:#DCEBFF}
+.hero-robot{position:absolute;right:96px;top:16px;height:208px;width:auto;z-index:2;filter:drop-shadow(0 8px 22px rgba(0,208,255,.38))}
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;height:54px;background:rgba(6,23,62,.96);border-bottom:1px solid rgba(140,200,255,.25);display:flex;align-items:center;justify-content:space-between;padding:0 60px;color:#DCEBFF;font-size:13px}
+.nav a{color:#DCEBFF;text-decoration:none;padding:8px 14px;border-radius:7px}
+.nav a:hover{background:rgba(0,208,255,.14);color:#fff}
+.nav .nav-r{display:flex;gap:8px;align-items:center}
+.nav button{background:rgba(255,255,255,.10);border:1px solid rgba(140,200,255,.38);color:#E4F0FF;padding:7px 14px;border-radius:7px;font-size:12px;cursor:pointer}
+.nav button:hover{background:rgba(0,208,255,.18)}
+/* ACT */
+.act{padding:36px 60px 10px}
+.act-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.act-no{font-family:Consolas,Monaco,monospace;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#fff;background:linear-gradient(125deg,var(--b700),var(--b600));padding:7px 12px;border-radius:7px}
+.act-title{font-size:24px;font-weight:700;color:var(--b900)}
+.act-desc{font-size:13px;color:var(--muted);margin-left:auto}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+.sec:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(180deg,var(--b600),var(--cyan))}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-no{font-family:Consolas,Monaco,monospace;font-size:12px;font-weight:700;color:var(--b600);background:var(--ice);padding:4px 9px;border-radius:6px;letter-spacing:1px}
+.sec-title{font-size:18px;font-weight:700;color:var(--ink)}
+.sec-desc{font-size:12px;color:var(--muted);margin-left:auto}
+.bg-text{font-size:15px;line-height:1.9;color:var(--ink);background:var(--pale);border:1px solid var(--line2);border-radius:10px;padding:16px 20px}
+.bg-text b{color:var(--b600)}
+/* 亮点列（与流程总览同风格，字号放大一号） */
+.perks{display:flex;flex-direction:column;gap:10px}
+.perk{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start;background:var(--pale);border:1px solid var(--line2);border-radius:10px;padding:15px 20px}
+.perk.full{background:linear-gradient(90deg,#EFF6FF,#F6FBFF)}
+.perk h3{font-size:15.5px;font-weight:700;color:var(--b700);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.perk h3 i{font-family:Consolas,Monaco,monospace;font-size:12px;font-style:normal;background:var(--b600);color:#fff;border-radius:5px;padding:3px 8px}
+.perk p{font-size:14.5px;line-height:1.85;color:var(--ink)}
+.em{color:var(--b600);font-weight:700}
+.tbd{display:inline-block;background:#FFF3E0;color:#B56A00;border:1px solid #FFD9A0;border-radius:5px;padding:1px 7px;font-size:13px;font-weight:700}
+/* 流程串 */
+.chain{background:var(--pale);border:1px solid var(--line2);border-radius:10px;padding:15px 20px;margin-bottom:10px}
+.chain:last-child{margin-bottom:0}
+.chain-t{font-size:13.5px;font-weight:700;color:var(--b600);margin-bottom:8px;letter-spacing:.5px}
+.chain-b{font-size:14px;line-height:2;color:var(--ink)}
+.chain-b .arw{color:var(--b600);font-weight:700;padding:0 6px}
+/* 物料展示 */
+.mat-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;align-items:start}
+.mat-card{background:var(--pale);border:1px solid var(--line2);border-radius:12px;padding:20px}
+.mat-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mat-head .tag{font-family:Consolas,Monaco,monospace;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(125deg,var(--b700),var(--b600));padding:4px 9px;border-radius:6px}
+.mat-head h3{font-size:16px;font-weight:700;color:var(--ink)}
+.mat-head small{font-size:12px;color:var(--muted);margin-left:auto}
+.shot-link{display:block;text-decoration:none;cursor:zoom-in;position:relative}
+.shot{display:block;border-radius:10px;box-shadow:0 10px 30px rgba(6,23,62,.16);border:1px solid #D6E4FF}
+.shot-report{width:100%;max-width:460px;margin:0 auto}
+.shot-course{width:112px;margin:0 auto}
+.logic-box{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.logic-box .lt{font-size:13.5px;font-weight:700;color:var(--b700);margin-bottom:10px;letter-spacing:.5px}
+.logic-row{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:8px 0;border-top:1px dashed var(--line2);font-size:13.5px;line-height:1.7;color:var(--ink)}
+.logic-row:first-of-type{border-top:none}
+.logic-row b{color:var(--b600)}
+.zoom-hint{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(6,23,62,.72);padding:4px 9px;border-radius:6px;pointer-events:none}
+.mat-notes{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.mat-notes div{font-size:13.5px;line-height:1.65;color:var(--ink);padding-left:16px;position:relative}
+.mat-notes div:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--b600)}
+.course-wrap{display:flex;gap:16px;align-items:flex-start}
+.course-side{font-size:13.5px;line-height:1.8;color:var(--ink)}
+.course-side .price{font-size:20px;font-weight:700;color:#E26A00;display:block;margin:4px 0 8px}
+.course-side .rule{margin-top:10px;background:#FFF4E6;border:1px solid #FFD9A8;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#9A5400;line-height:1.65}
+.mat-bridge{margin-top:18px;background:linear-gradient(90deg,#071D50,#0E3C9C);border-radius:12px;padding:16px 22px;color:#fff;font-size:14.5px;line-height:1.8;display:flex;align-items:center;gap:14px}
+.mat-bridge .bno{font-family:Consolas,Monaco,monospace;font-size:12px;font-weight:700;color:#06173E;background:var(--cyan);padding:4px 10px;border-radius:6px;white-space:nowrap}
+.mat-bridge b{color:var(--cyan)}
+/* 泳道 */
+.lane{border-radius:14px;padding:20px 22px;margin-bottom:14px;position:relative}
+.lane.u{background:linear-gradient(125deg,#EDF5FF,#F7FBFF);border:1px solid #BDD8FF}
+.lane.s{background:linear-gradient(125deg,#E9FBFB,#F4FEFE);border:1px solid #B6EAEA}
+.lane-t{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.lane.u .lane-t{color:var(--b700)}
+.lane.s .lane-t{color:#0A7A7A}
+.lane-t small{font-size:11px;font-weight:400;color:var(--muted)}
+.steps{display:flex;align-items:stretch;gap:0}
+.step{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 12px;min-height:88px;position:relative}
+.lane.s .step{border-color:#C7ECEC}
+.step .n{font-family:Consolas,Monaco,monospace;font-size:11px;font-weight:700;color:var(--b600);margin-bottom:5px}
+.lane.s .step .n{color:#0A8A8A}
+.step .t{font-size:13px;font-weight:700;color:var(--ink);line-height:1.45}
+.step .d{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.arrow{flex:none;width:26px;display:flex;align-items:center;justify-content:center;color:var(--b600);font-size:18px;font-weight:700}
+.lane.s .arrow{color:#0A8A8A}
+.cross{background:linear-gradient(90deg,#071D50,#0E3C9C);border-radius:12px;padding:14px 22px;color:#fff;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cross div{font-size:13px;line-height:1.7}
+.cross b{color:var(--cyan)}
+.cross .lbl{font-family:Consolas,Monaco,monospace;font-size:11px;color:#8FC4FF;display:block;margin-bottom:3px}
+/* FOOT */
+.foot{padding:18px 60px 34px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}
+.foot .note{color:#B56A00}
+@media print{
+ body{background:#fff}.page{width:100%;box-shadow:none}.nav{display:none}
+ .act,.sec,.lane,.mat-card,.mat-bridge{break-inside:avoid}.hero{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="hero">
+<svg style="position:absolute;right:80px;top:32px;width:310px;height:210px;opacity:.55" viewBox="0 0 310 210" fill="none">
+<circle cx="175" cy="105" r="88" stroke="#3B82FF" stroke-opacity=".55" stroke-width="1"/>
+<circle cx="175" cy="105" r="62" stroke="#00D0FF" stroke-opacity=".65" stroke-width="1" stroke-dasharray="4 5"/>
+<circle cx="175" cy="105" r="34" stroke="#7FB8FF" stroke-opacity=".7" stroke-width="1"/>
+<circle cx="175" cy="105" r="6" fill="#00D0FF"/>
+<path d="M175 17V193M87 105H263" stroke="#3B82FF" stroke-opacity=".35" stroke-width="1"/>
+<circle cx="263" cy="105" r="4" fill="#00D0FF"/><circle cx="175" cy="17" r="4" fill="#7FB8FF"/>
+</svg>
+<div class="hero-in">
+<div class="kicker"><span class="dot"></span>PRODUCT FLOW BRIEFING · 就业班 AI 简历诊断课程</div>
+<h1>AI 简历<span>诊断报告</span>低价引流课 · 流程汇报</h1>
+<div class="sub">¥9.9 三人团 / ¥19.9 单人直购 → ¥580 1V1 简历精修&amp;面试特训</div>
+<div class="hero-tags"><span>产品背景与亮点</span><span>双泳道流程</span><span>自助为主 · 销售为辅</span></div>
+</div>
+<img class="hero-robot" src="https://workbuddy-space-static.codebuddy.work/image/iPEH9wkKCFbC22Lslike7f.png" alt="粉笔 AI 小机器人">
+</div>
+<div class="nav">
+<div><a href="#act1">01 开场 · 三段式</a><a href="#act2">02 细节 · 双泳道</a><a href="#act3">03 物料 · 报告与 580 课</a></div>
+<div class="nav-r"><span style="font-size:12px;color:#8FC4FF">内容来源：企业微信《就业班-AI简历诊断课程》工作表2</span><button onclick="window.print()">打印 / 导出 PDF</button></div>
+</div>
+
+<div class="act" id="act1">
+<div class="act-head"><span class="act-no">ACT 01</span><span class="act-title">开场 · 三段式总览</span><span class="act-desc">面向第一次接触该方案的听众：先讲清为什么做、凭什么转化，再落到流程</span></div>
+
+<div class="sec">
+<div class="sec-head"><span class="sec-no">01</span><span class="sec-title">产品背景</span><span class="sec-desc">市场背景</span></div>
+<div class="bg-text"><b>市场背景：</b>就业竞争加剧，求职者面向央国企、银行、能源、工程建设及民企投递时，简历在初筛阶段因结构混乱、重点不清、岗位适配表达不足被淘汰，用户「只知没回音、不知差在哪」。</div>
+</div>
+
+<div class="sec">
+<div class="sec-head"><span class="sec-no">02</span><span class="sec-title">产品亮点</span><span class="sec-desc">5 条已确认设计原则</span></div>
+<div class="perks">
+<div class="perk"><h3><i>1</i>低门槛与裂变</h3><p><span class="em">¥9.9 三人团</span>自带社交裂变，<span class="em">¥19.9 单人直购</span>；支付后即时开通，约数十秒生成报告，边际成本低、可 24h 交付。</p></div>
+<div class="perk"><h3><i>2</i>岗位对齐、可溯源</h3><p>移动端 H5 报告按六模块展示匹配分、P0/P1/P2 分级问题、证据引用（简历原文 / 内部岗位库岗位要求片段）与改进方向；统一标注「AI 辅助诊断，最终以职业规划师评估为准」。</p></div>
+<div class="perk"><h3><i>3</i>AI 不越界</h3><p>只输出「问题定位 + 证据 + 改进方向」，不输出可直接投递的精修简历成稿，不做 AI 模拟面试，避免自我替代 580 课人工价值。</p></div>
+<div class="perk"><h3><i>4</i>核心转化钩子</h3><p>报告全看（不锁全文，避免预期落差与投诉），文末自助升级 <span class="em">¥580 课</span>并全额退还 AI 诊断课实付费用（9.9/19.9 元，原路退回）；购买页显著提示「虚拟服务，一经使用不支持常规退课；升级 580 课可全额退还本课费用」并勾选留痕。</p></div>
+<div class="perk full"><h3><i>5</i>双通道承接</h3><p>自助为主、销售为辅——报告生成后 <span class="em">5 分钟内</span>自动推送脱敏摘要 + 报告链接给销售，沿用 <span class="em">1 个工作日内</span>电话/企微联系 SLA；用户已自助升级<span class="em">自动停止外呼</span>，避免重复打扰。</p></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="sec-head"><span class="sec-no">03</span><span class="sec-title">流程总览</span><span class="sec-desc">功能支持 × 转换链路</span></div>
+<div class="chain"><div class="chain-t">用户操作（功能支持）</div><div class="chain-b">下单成功<span class="arw">→</span>点击选岗系统（支持粘贴岗位链接？？ <span class="tbd">待定</span>）<span class="arw">→</span>确认报考岗位<span class="arw">→</span>点击上传简历（支持 word / PDF 格式）<span class="arw">→</span>生成诊断报告</div></div>
+<div class="chain"><div class="chain-t">销售与转化（转换链路）</div><div class="chain-b">添加销售<span class="arw">→</span>学员下单<span class="arw">→</span>简历诊断<span class="arw">→</span>报告信息自动发送到销售<span class="arw">→</span>销售跟单<span class="arw">→</span>转化至 580 产品</div></div>
+</div>
+</div>
+
+<div class="act" id="act2">
+<div class="act-head"><span class="act-no">ACT 02</span><span class="act-title">细节 · 双泳道流程</span><span class="act-desc">用户自助主线 × 销售辅助跟进，标出两个自动交汇点</span></div>
+
+<div class="sec">
+<div class="sec-head"><span class="sec-no">A</span><span class="sec-title">双泳道承接图</span><span class="sec-desc">按原表「功能支持」与「转换链路」对照排布</span></div>
+<div class="lane u">
+<div class="lane-t">用户线 · 功能支持 <small>自助完成诊断与升级</small></div>
+<div class="steps">
+<div class="step"><div class="n">01</div><div class="t">下单成功</div><div class="d">¥9.9 三人团 / ¥19.9 单人</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">02</div><div class="t">点击选岗系统</div><div class="d">支持粘贴岗位链接？？ <span class="tbd">待定</span></div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">03</div><div class="t">确认报考岗位</div><div class="d">对齐岗位要求</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">04</div><div class="t">点击上传简历</div><div class="d">支持 word / PDF 格式</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">05</div><div class="t">生成诊断报告</div><div class="d">H5 六模块 · 约数十秒</div></div>
+</div>
+</div>
+<div class="cross">
+<div><span class="lbl">交汇点 01 · SYSTEM PUSH</span>报告生成后 <b>5 分钟内</b>，自动推送脱敏摘要 + 报告链接给销售；沿用 <b>1 个工作日内</b>电话/企微联系 SLA。</div>
+<div><span class="lbl">交汇点 02 · STOP OUTBOUND</span>用户已自助升级 580 课，系统<b>自动停止外呼</b>，关闭待跟进任务，避免重复打扰与归因冲突。</div>
+</div>
+<div class="lane s">
+<div class="lane-t">销售线 · 转换链路 <small>辅助促成 580 产品</small></div>
+<div class="steps">
+<div class="step"><div class="n">前置</div><div class="t">添加销售</div><div class="d">线索分配与权限配置</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">01</div><div class="t">学员下单</div><div class="d">引流课支付成功</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">02</div><div class="t">简历诊断</div><div class="d">AI 生成可溯源报告</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">03</div><div class="t">报告信息自动发送到销售</div><div class="d">脱敏摘要 + 报告链接</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">04</div><div class="t">销售跟单</div><div class="d">1 个工作日内首联</div></div>
+<div class="arrow">→</div>
+<div class="step"><div class="n">05</div><div class="t">转化至 580 产品</div><div class="d">升级全额退还诊断课费用</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="act" id="act3">
+<div class="act-head"><span class="act-no">ACT 03</span><span class="act-title">交付与承接 · 物料样式</span><span class="act-desc">先看交付给学员的诊断报告，再看文末升级承接的 ¥580 产品</span></div>
+
+<div class="sec">
+<div class="sec-head"><span class="sec-no">B</span><span class="sec-title">诊断报告 × 580 承接课</span><span class="sec-desc">点击图片可查看大图</span></div>
+<div class="mat-grid">
+  <div class="mat-card">
+    <div class="mat-head"><span class="tag">①</span><h3>诊断报告样式 · 移动端 H5</h3><small>学员直接收到的完整报告</small></div>
+    <a class="shot-link" href="https://workbuddy-space-static.codebuddy.work/image/Rf5voFZVkG7qnymkNscmta.jpg" target="_blank" title="点击查看诊断报告大图">
+      <img class="shot shot-report" src="https://workbuddy-space-static.codebuddy.work/image/Rf5voFZVkG7qnymkNscmta.jpg" alt="AI 简历诊断报告样式图">
+      <span class="zoom-hint">点击查看大图</span>
+    </a>
+    <div class="mat-notes">
+      <div>六模块结构：岗位匹配总览 → 岗位硬性门槛核验 → 先改这 3 处 → 证据对照 → 投递方向建议 / 风险与边界提示 → 文末升级</div>
+      <div>只做「问题定位 + 证据引用 + 改进方向」，不输出可直接投递的精修成稿，AI 不越界替代人工服务</div>
+      <div>报告全看不锁全文，文末以「升级 580 课全额退还本课费用」承接转化</div>
+    </div>
+    <div class="logic-box">
+      <div class="lt">报告如何衔接到 ¥580 课 · 三步转化逻辑</div>
+      <div class="logic-row"><b>01 诊断定位</b><span>AI 只做「问题定位 + 证据引用 + 改进方向」，让用户清楚「差在哪」，但不给可直接投递的精修成稿。</span></div>
+      <div class="logic-row"><b>02 自助升级</b><span>报告全看建立信任，文末以「升级 ¥580 课全额退还诊断课实付费用」消除决策阻力，自助完成转化。</span></div>
+      <div class="logic-row"><b>03 销售辅助</b><span>5 分钟内自动推送脱敏摘要 + 报告链接，1 个工作日内电话/企微跟进；用户已自助升级即自动停止外呼。</span></div>
+    </div>
+  </div>
+  <div class="mat-card">
+    <div class="mat-head"><span class="tag">②</span><h3>承接课 · ¥580 产品</h3><small>1V1 简历精修&amp;面试特训</small></div>
+    <div class="course-wrap">
+      <a class="shot-link" href="https://workbuddy-space-static.codebuddy.work/image/2ArsHdZvPe9qhnvRGn9miM.jpg" target="_blank" title="点击查看 580 产品完整长图">
+        <img class="shot shot-course" src="https://workbuddy-space-static.codebuddy.work/image/2ArsHdZvPe9qhnvRGn9miM.jpg" alt="580 产品图">
+        <span class="zoom-hint">长图 · 点开</span>
+      </a>
+      <div class="course-side">
+        <b>鸿鹄计划 1V1 简历精修&amp;面试特训</b>
+        <span class="price">¥580</span>
+        <div>人工 1V1 精修简历、面试特训与求职陪跑，承接 AI 诊断定位出的问题，完成从「知道差在哪」到「改到能投」的闭环。</div>
+        <div class="rule">升级 580 课后，AI 诊断简历课程实付费用（9.9 / 19.9 元）全额原路退还；用户自助升级后系统自动停止外呼。</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mat-bridge"><span class="bno">转化闭环</span><div>¥9.9 三人团 / ¥19.9 单人 → <b>AI 诊断报告（自助全看）</b> → 文末自助升级 <b>¥580 1V1 简历精修&amp;面试特训</b> → 退还诊断课费用；销售侧同步收脱敏摘要，1 个工作日内辅助跟进，升级即停外呼。</div></div>
+</div>
+</div>
+
+<div class="foot">
+<div>内容来源：企业微信表格《就业班-AI简历诊断课程》工作表2 · 汇报页按「B 三段式开场 → A 双泳道细节」组织</div>
+<div class="note">口径提示：「支持粘贴岗位链接？？ / 待定」按原表保留，待评审确认</div>
+</div>
+</div>
+</body>
+</html>
