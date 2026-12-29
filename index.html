@@ -110,13 +110,24 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 .foot{padding:18px 60px 34px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}
 .foot .note{color:#B56A00}
 
-/* 公开分享按钮与页内大图弹层 */
+/* 公开分享按钮与页内大图查看器 */
 .nav .btn-share{background:linear-gradient(125deg,#1664FF,#00A8FF);border:1px solid rgba(140,230,255,.75);color:#fff;font-weight:700;box-shadow:0 0 14px rgba(0,208,255,.32)}
 .nav .btn-share:hover{filter:brightness(1.12)}
-#lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(4,14,38,.90);align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.shot-link{cursor:zoom-in}
+#lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(4,14,38,.94);flex-direction:column}
 #lightbox.open{display:flex}
-#lightbox img{max-width:90vw;max-height:90vh;border-radius:10px;box-shadow:0 16px 50px rgba(0,0,0,.55);cursor:default;background:#fff}
-#lightbox .lb-close{position:fixed;right:28px;top:20px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:34px;text-align:center;cursor:pointer}
+.lb-bar{flex:none;height:54px;display:flex;align-items:center;gap:10px;padding:0 20px;background:rgba(6,23,62,.96);border-bottom:1px solid rgba(140,200,255,.25);color:#E4F0FF;font-size:13px}
+.lb-bar .lb-title{font-weight:700;font-size:14px}
+.lb-bar .lb-hint{color:#8FC4FF;font-size:12px;margin-left:auto}
+.lb-bar button{background:rgba(255,255,255,.10);border:1px solid rgba(140,200,255,.45);color:#E4F0FF;padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer}
+.lb-bar button:hover{background:rgba(0,208,255,.18)}
+.lb-bar button.active{background:linear-gradient(125deg,#1664FF,#00A8FF);border-color:#8FE6FF;color:#fff;font-weight:700}
+.lb-bar .lb-close{background:rgba(255,255,255,.14);font-size:18px;line-height:1;padding:5px 12px}
+#lb-stage{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:24px}
+#lb-stage img{display:block;border-radius:8px;box-shadow:0 16px 50px rgba(0,0,0,.55);background:#fff;max-width:88vw;max-height:calc(100vh - 110px);width:auto;height:auto}
+#lightbox.actual #lb-stage{display:block}
+#lightbox.actual #lb-stage img{max-width:none;max-height:none;width:auto;height:auto;margin:0 auto}
+@media print{#lightbox{display:none!important}}
 @media print{#lightbox{display:none!important}}
 @media print{
  body{background:#fff}.page{width:100%;box-shadow:none}.nav{display:none}
@@ -220,13 +231,13 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 <div class="act-head"><span class="act-no">ACT 03</span><span class="act-title">交付与承接 · 物料样式</span><span class="act-desc">先看交付给学员的诊断报告，再看文末升级承接的 ¥580 产品</span></div>
 
 <div class="sec">
-<div class="sec-head"><span class="sec-no">B</span><span class="sec-title">诊断报告 × 580 承接课</span><span class="sec-desc">点击图片可查看大图</span></div>
+<div class="sec-head"><span class="sec-no">B</span><span class="sec-title">诊断报告 × 580 承接课</span><span class="sec-desc">点击图片在页内放大查看</span></div>
 <div class="mat-grid">
   <div class="mat-card">
     <div class="mat-head"><span class="tag">①</span><h3>诊断报告样式 · 移动端 H5</h3><small>学员直接收到的完整报告</small></div>
-    <span class="shot-link" data-zoom="1" target="_blank" title="点击查看诊断报告大图">
+    <span class="shot-link" data-zoom="1" data-title="诊断报告样式 · 移动端 H5" role="button" tabindex="0" title="点击放大查看">
       <img class="shot shot-report" src="https://workbuddy-space-static.codebuddy.work/image/Rf5voFZVkG7qnymkNscmta.jpg" alt="AI 简历诊断报告样式图">
-      <span class="zoom-hint">点击查看大图</span>
+      <span class="zoom-hint">点击放大查看</span>
     </span>
     <div class="mat-notes">
       <div>六模块结构：岗位匹配总览 → 岗位硬性门槛核验 → 先改这 3 处 → 证据对照 → 投递方向建议 / 风险与边界提示 → 文末升级</div>
@@ -243,9 +254,9 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
   <div class="mat-card">
     <div class="mat-head"><span class="tag">②</span><h3>承接课 · ¥580 产品</h3><small>1V1 简历精修&amp;面试特训</small></div>
     <div class="course-wrap">
-      <span class="shot-link" data-zoom="1" target="_blank" title="点击查看 580 产品完整长图">
+      <span class="shot-link" data-zoom="1" data-title="承接课 · ¥580 产品长图" role="button" tabindex="0" title="点击放大查看">
         <img class="shot shot-course" src="https://workbuddy-space-static.codebuddy.work/image/2ArsHdZvPe9qhnvRGn9miM.jpg" alt="580 产品图">
-        <span class="zoom-hint">长图 · 点开</span>
+        <span class="zoom-hint">点击放大查看</span>
       </span>
       <div class="course-side">
         <b>鸿鹄计划 1V1 简历精修&amp;面试特训</b>
@@ -266,7 +277,16 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 </div>
 </div>
 
-<div id="lightbox"><button class="lb-close" aria-label="关闭">×</button><img alt="大图预览"></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="大图预览">
+  <div class="lb-bar">
+    <span class="lb-title" id="lb-title">大图预览</span>
+    <button type="button" id="lb-fit" class="active">适应窗口</button>
+    <button type="button" id="lb-actual">原图尺寸</button>
+    <span class="lb-hint">点击空白处或按 Esc 关闭 · 不跳转页面</span>
+    <button type="button" class="lb-close" id="lb-close" aria-label="关闭">×</button>
+  </div>
+  <div id="lb-stage"><img alt="大图预览"></div>
+</div>
 <script>
 async function copyShareLink(btn){
   const url='https://zy132.github.io/ai-resume-briefing/';
@@ -282,13 +302,38 @@ async function copyShareLink(btn){
   setTimeout(()=>{ btn.textContent=old; }, 2600);
 }
 (function(){
-  const lb=document.getElementById('lightbox'), big=lb.querySelector('img');
+  const lb=document.getElementById('lightbox'), stage=document.getElementById('lb-stage'),
+        big=stage.querySelector('img'), title=document.getElementById('lb-title'),
+        fit=document.getElementById('lb-fit'), actual=document.getElementById('lb-actual');
+  function setMode(actualMode){
+    lb.classList.toggle('actual', actualMode);
+    fit.classList.toggle('active', !actualMode);
+    actual.classList.toggle('active', actualMode);
+    stage.scrollTop=0; stage.scrollLeft=0;
+  }
+  function open(el){
+    const im=el.querySelector('img'); if(!im)return;
+    title.textContent=el.getAttribute('data-title')||'大图预览';
+    big.src=im.src; big.alt=im.alt||'大图预览';
+    setMode(false);
+    lb.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function close(){
+    lb.classList.remove('open');
+    big.src='';
+    document.body.style.overflow='';
+  }
   document.querySelectorAll('.shot-link[data-zoom]').forEach(el=>{
-    el.addEventListener('click',()=>{ const im=el.querySelector('img'); if(!im)return; big.src=im.src; lb.classList.add('open'); });
+    el.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); open(el); });
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(el); } });
   });
-  function close(){ lb.classList.remove('open'); big.src=''; }
-  lb.addEventListener('click',e=>{ if(e.target===lb || e.target.classList.contains('lb-close')) close(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  fit.addEventListener('click',()=>setMode(false));
+  actual.addEventListener('click',()=>setMode(true));
+  document.getElementById('lb-close').addEventListener('click',close);
+  stage.addEventListener('click',e=>{ if(e.target===stage) close(); });
+  lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&lb.classList.contains('open')) close(); });
 })();
 </script>
 </body>
