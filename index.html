@@ -124,7 +124,7 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 .lb-bar button.active{background:linear-gradient(125deg,#1664FF,#00A8FF);border-color:#8FE6FF;color:#fff;font-weight:700}
 .lb-bar .lb-close{background:rgba(255,255,255,.14);font-size:18px;line-height:1;padding:5px 12px}
 #lb-stage{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:24px}
-#lb-stage img{display:block;border-radius:8px;box-shadow:0 16px 50px rgba(0,0,0,.55);background:#fff;max-width:88vw;max-height:calc(100vh - 110px);width:auto;height:auto}
+#lb-stage img{display:block;border-radius:8px;box-shadow:0 16px 50px rgba(0,0,0,.55);background:#fff;max-width:min(94vw,1200px);max-height:calc(100vh - 110px);width:auto;height:auto}
 #lightbox.actual #lb-stage{display:block}
 #lightbox.actual #lb-stage img{max-width:none;max-height:none;width:auto;height:auto;margin:0 auto}
 @media print{#lightbox{display:none!important}}
@@ -152,7 +152,7 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 <div class="sub">¥9.9 三人团 / ¥19.9 单人直购 → ¥580 1V1 简历精修&amp;面试特训</div>
 <div class="hero-tags"><span>产品背景与亮点</span><span>双泳道流程</span><span>自助为主 · 销售为辅</span></div>
 </div>
-<img class="hero-robot" src="https://workbuddy-space-static.codebuddy.work/image/iPEH9wkKCFbC22Lslike7f.png" alt="粉笔 AI 小机器人">
+<img class="hero-robot" src="./robot.png" alt="粉笔 AI 小机器人">
 </div>
 <div class="nav">
 <div><a href="#act1">01 开场 · 三段式</a><a href="#act2">02 细节 · 双泳道</a><a href="#act3">03 物料 · 报告与 580 课</a></div>
@@ -236,7 +236,7 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
   <div class="mat-card">
     <div class="mat-head"><span class="tag">①</span><h3>诊断报告样式 · 移动端 H5</h3><small>学员直接收到的完整报告</small></div>
     <span class="shot-link" data-zoom="1" data-title="诊断报告样式 · 移动端 H5" role="button" tabindex="0" title="点击放大查看">
-      <img class="shot shot-report" src="https://workbuddy-space-static.codebuddy.work/image/Rf5voFZVkG7qnymkNscmta.jpg" alt="AI 简历诊断报告样式图">
+      <img class="shot shot-report" src="./report-hq.jpg" alt="AI 简历诊断报告样式图">
       <span class="zoom-hint">点击放大查看</span>
     </span>
     <div class="mat-notes">
@@ -255,7 +255,7 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
     <div class="mat-head"><span class="tag">②</span><h3>承接课 · ¥580 产品</h3><small>1V1 简历精修&amp;面试特训</small></div>
     <div class="course-wrap">
       <span class="shot-link" data-zoom="1" data-title="承接课 · ¥580 产品长图" role="button" tabindex="0" title="点击放大查看">
-        <img class="shot shot-course" src="https://workbuddy-space-static.codebuddy.work/image/2ArsHdZvPe9qhnvRGn9miM.jpg" alt="580 产品图">
+        <img class="shot shot-course" src="./course.jpg" alt="580 产品图">
         <span class="zoom-hint">点击放大查看</span>
       </span>
       <div class="course-side">
@@ -281,8 +281,8 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
   <div class="lb-bar">
     <span class="lb-title" id="lb-title">大图预览</span>
     <button type="button" id="lb-fit" class="active">适应窗口</button>
-    <button type="button" id="lb-actual">原图尺寸</button>
-    <span class="lb-hint">点击空白处或按 Esc 关闭 · 不跳转页面</span>
+    <button type="button" id="lb-actual">原图尺寸 1:1</button>
+    <span class="lb-hint">高清大图 · 可切换原图尺寸 1:1 滚动查看 · 点击空白处或按 Esc 关闭</span>
     <button type="button" class="lb-close" id="lb-close" aria-label="关闭">×</button>
   </div>
   <div id="lb-stage"><img alt="大图预览"></div>
@@ -313,7 +313,7 @@ async function copyShareLink(btn){
   }
   function open(el){
     const im=el.querySelector('img'); if(!im)return;
-    title.textContent=el.getAttribute('data-title')||'大图预览';
+    title.textContent=(el.getAttribute('data-title')||'大图预览')+' · '+im.naturalWidth+'×'+im.naturalHeight+' px';
     big.src=im.src; big.alt=im.alt||'大图预览';
     setMode(false);
     lb.classList.add('open');
