@@ -109,6 +109,15 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 /* FOOT */
 .foot{padding:18px 60px 34px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}
 .foot .note{color:#B56A00}
+
+/* 公开分享按钮与页内大图弹层 */
+.nav .btn-share{background:linear-gradient(125deg,#1664FF,#00A8FF);border:1px solid rgba(140,230,255,.75);color:#fff;font-weight:700;box-shadow:0 0 14px rgba(0,208,255,.32)}
+.nav .btn-share:hover{filter:brightness(1.12)}
+#lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(4,14,38,.90);align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:90vw;max-height:90vh;border-radius:10px;box-shadow:0 16px 50px rgba(0,0,0,.55);cursor:default;background:#fff}
+#lightbox .lb-close{position:fixed;right:28px;top:20px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:34px;text-align:center;cursor:pointer}
+@media print{#lightbox{display:none!important}}
 @media print{
  body{background:#fff}.page{width:100%;box-shadow:none}.nav{display:none}
  .act,.sec,.lane,.mat-card,.mat-bridge{break-inside:avoid}.hero{height:200px}
@@ -136,7 +145,7 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 </div>
 <div class="nav">
 <div><a href="#act1">01 开场 · 三段式</a><a href="#act2">02 细节 · 双泳道</a><a href="#act3">03 物料 · 报告与 580 课</a></div>
-<div class="nav-r"><span style="font-size:12px;color:#8FC4FF">内容来源：企业微信《就业班-AI简历诊断课程》工作表2</span><button onclick="window.print()">打印 / 导出 PDF</button></div>
+<div class="nav-r"><span style="font-size:12px;color:#8FC4FF">内容来源：企业微信《就业班-AI简历诊断课程》工作表2</span><button class="btn-share" onclick="copyShareLink(this)">复制公开分享链接</button><button onclick="window.print()">打印 / 导出 PDF</button></div>
 </div>
 
 <div class="act" id="act1">
@@ -215,10 +224,10 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 <div class="mat-grid">
   <div class="mat-card">
     <div class="mat-head"><span class="tag">①</span><h3>诊断报告样式 · 移动端 H5</h3><small>学员直接收到的完整报告</small></div>
-    <a class="shot-link" href="https://workbuddy-space-static.codebuddy.work/image/Rf5voFZVkG7qnymkNscmta.jpg" target="_blank" title="点击查看诊断报告大图">
+    <span class="shot-link" data-zoom="1" target="_blank" title="点击查看诊断报告大图">
       <img class="shot shot-report" src="https://workbuddy-space-static.codebuddy.work/image/Rf5voFZVkG7qnymkNscmta.jpg" alt="AI 简历诊断报告样式图">
       <span class="zoom-hint">点击查看大图</span>
-    </a>
+    </span>
     <div class="mat-notes">
       <div>六模块结构：岗位匹配总览 → 岗位硬性门槛核验 → 先改这 3 处 → 证据对照 → 投递方向建议 / 风险与边界提示 → 文末升级</div>
       <div>只做「问题定位 + 证据引用 + 改进方向」，不输出可直接投递的精修成稿，AI 不越界替代人工服务</div>
@@ -234,10 +243,10 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
   <div class="mat-card">
     <div class="mat-head"><span class="tag">②</span><h3>承接课 · ¥580 产品</h3><small>1V1 简历精修&amp;面试特训</small></div>
     <div class="course-wrap">
-      <a class="shot-link" href="https://workbuddy-space-static.codebuddy.work/image/2ArsHdZvPe9qhnvRGn9miM.jpg" target="_blank" title="点击查看 580 产品完整长图">
+      <span class="shot-link" data-zoom="1" target="_blank" title="点击查看 580 产品完整长图">
         <img class="shot shot-course" src="https://workbuddy-space-static.codebuddy.work/image/2ArsHdZvPe9qhnvRGn9miM.jpg" alt="580 产品图">
         <span class="zoom-hint">长图 · 点开</span>
-      </a>
+      </span>
       <div class="course-side">
         <b>鸿鹄计划 1V1 简历精修&amp;面试特训</b>
         <span class="price">¥580</span>
@@ -253,8 +262,34 @@ body{background:#E8F0FF;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",s
 
 <div class="foot">
 <div>内容来源：企业微信表格《就业班-AI简历诊断课程》工作表2 · 汇报页按「B 三段式开场 → A 双泳道细节」组织</div>
-<div class="note">口径提示：「支持粘贴岗位链接？？ / 待定」按原表保留，待评审确认</div>
+<div class="note">分享给他人请点右上角「复制公开分享链接」，勿复制地址栏本机路径 ｜ 口径提示：「支持粘贴岗位链接？？ / 待定」按原表保留，待评审确认</div>
 </div>
 </div>
+
+<div id="lightbox"><button class="lb-close" aria-label="关闭">×</button><img alt="大图预览"></div>
+<script>
+async function copyShareLink(btn){
+  const url='https://zy132.github.io/ai-resume-briefing/';
+  let ok=false;
+  try{ await navigator.clipboard.writeText(url); ok=true; }catch(e){
+    const ta=document.createElement('textarea'); ta.value=url;
+    ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select();
+    try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove();
+  }
+  const old='复制公开分享链接';
+  btn.textContent = ok ? '已复制公开链接 ✓' : '请手动复制 zy132.github.io/ai-resume-briefing';
+  setTimeout(()=>{ btn.textContent=old; }, 2600);
+}
+(function(){
+  const lb=document.getElementById('lightbox'), big=lb.querySelector('img');
+  document.querySelectorAll('.shot-link[data-zoom]').forEach(el=>{
+    el.addEventListener('click',()=>{ const im=el.querySelector('img'); if(!im)return; big.src=im.src; lb.classList.add('open'); });
+  });
+  function close(){ lb.classList.remove('open'); big.src=''; }
+  lb.addEventListener('click',e=>{ if(e.target===lb || e.target.classList.contains('lb-close')) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+})();
+</script>
 </body>
 </html>
